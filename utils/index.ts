@@ -60,7 +60,11 @@ export async function fetchCars(filters: FilterProps) {
     );
 
     if (!response.ok) {
-      throw new Error(`HTTP error! status: ${response.status} ${response.statusText}`);
+      const errorBody = await response.json().catch(() => null);
+      const errorMessage =
+        errorBody?.message || `HTTP error! status: ${response.status} ${response.statusText}`;
+      console.error("Failed to fetch cars:", errorMessage);
+      return { message: errorMessage };
     }
 
     // Parse the response as JSON
@@ -69,7 +73,7 @@ export async function fetchCars(filters: FilterProps) {
     return result;
   } catch (error) {
     console.error("Failed to fetch cars:", error);
-    return [];
+    return { message: "Failed to fetch cars. Please try again later." };
   }
 }
 
@@ -86,4 +90,4 @@ export const generateCarImageUrl = (car: CarProps, angle?: string) => {
   url.searchParams.append('angle', `${angle}`);
 
   return `${url}`;
-}  
+}    
