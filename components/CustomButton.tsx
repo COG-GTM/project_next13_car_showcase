@@ -4,12 +4,15 @@ import Image from "next/image";
 
 import { CustomButtonProps } from "@types";
 
-const Button = ({ isDisabled, btnType, containerStyles, textStyles, title, rightIcon, handleClick }: CustomButtonProps) => (
+const Button = ({ isDisabled, btnType, containerStyles, textStyles, title, rightIcon, handleClick, scrollTargetId }: CustomButtonProps) => (
   <button
     disabled={isDisabled}
     type={btnType || "button"}
     className={`custom-btn ${containerStyles}`}
-    onClick={handleClick}
+    onClick={scrollTargetId ? () => {
+      const el = document.getElementById(scrollTargetId);
+      if (el) el.scrollIntoView({ behavior: "smooth" });
+    } : handleClick}
   >
     <span className={`flex-1 ${textStyles}`}>{title}</span>
     {rightIcon && (

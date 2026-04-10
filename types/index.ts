@@ -45,6 +45,7 @@ export interface CustomButtonProps {
   title: string;
   rightIcon?: string;
   handleClick?: MouseEventHandler<HTMLButtonElement>;
+  scrollTargetId?: string;
 }
 
 export interface OptionProps {
